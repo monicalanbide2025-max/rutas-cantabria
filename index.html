@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutas de Trekking por Cantabria Occidental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100" style="background-color: #f0f4f8;">
+
+    <header class="text-white text-center py-20" style="background-color: #00A0B0;">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl font-black mb-4 tracking-tight">Descubre Cantabria Occidental</h1>
+            <p class="text-xl max-w-3xl mx-auto">Una infografía interactiva de las rutas de trekking más espectaculares, desde los Picos de Europa hasta la costa salvaje.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="overview" class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4" style="color: #6A4A3C;">La Aventura en Cifras</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-8">
+                Cantabria Occidental ofrece una red de senderos para todos los niveles. Tanto si buscas un paseo familiar como un desafío en alta montaña, aquí encontrarás tu ruta ideal. La diversidad del terreno es nuestro mayor tesoro.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold mb-3" style="color: #CC333F;">Niveles de Dificultad</h3>
+                     <p class="text-gray-600 mb-4">La mayoría de las rutas son accesibles, con una buena selección de opciones moderadas y desafiantes para los más experimentados. Esta distribución garantiza que siempre haya una nueva aventura esperándote.</p>
+                    <div class="chart-container">
+                        <canvas id="difficultyChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center flex flex-col justify-center h-full">
+                     <span class="text-8xl font-black" style="color: #EB6841;">150+</span>
+                     <span class="text-2xl font-bold mt-2 text-gray-700">Kilómetros de Senderos</span>
+                     <p class="mt-4 text-gray-600">Una extensa red de caminos señalizados te espera para explorar bosques, ríos, montañas y acantilados únicos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="routes" class="mb-16">
+            <h2 class="text-4xl font-bold text-center mb-4" style="color: #6A4A3C;">Rutas Destacadas</h2>
+             <p class="max-w-3xl mx-auto text-gray-600 mb-10 text-center">
+                Hemos seleccionado cinco rutas que capturan la esencia de Cantabria Occidental. Cada una ofrece una experiencia diferente, mostrando la increíble variedad de paisajes de la región. Compara sus métricas para encontrar tu próximo destino.
+            </p>
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                 <h3 class="text-2xl font-bold text-center mb-4" style="color: #CC333F;">Comparativa de Rutas: Distancia y Desnivel</h3>
+                <p class="text-gray-600 mb-4 text-center max-w-2xl mx-auto">Este gráfico compara la longitud total y el desnivel positivo acumulado de nuestras rutas destacadas. Usa esta visualización para entender rápidamente el esfuerzo físico que requiere cada una y elegir según tu nivel de preparación.</p>
+                <div class="chart-container" style="max-width: 800px;">
+                    <canvas id="routesComparisonChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="scenery" class="mb-16">
+             <h2 class="text-4xl font-bold text-center mb-4" style="color: #6A4A3C;">¿Qué Paisajes Te Esperan?</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-10 text-center">
+                No todas las rutas son iguales. Algunas te sumergen en frondosos bosques, mientras que otras te ofrecen vistas panorámicas de la costa. Este radar muestra el perfil paisajístico de cada ruta destacada.
+            </p>
+             <div class="bg-white rounded-lg shadow-lg p-6">
+                 <h3 class="text-2xl font-bold text-center mb-4" style="color: #CC333F;">Perfil Paisajístico de las Rutas</h3>
+                 <p class="text-gray-600 mb-4 text-center max-w-2xl mx-auto">Cada eje representa un tipo de paisaje. Una puntuación más alta significa que ese paisaje es más predominante en la ruta. El "Bosque de Secuoyas" destaca por su inmersión forestal, mientras que los "Acantilados de San Vicente" es puramente costero.</p>
+                 <div class="chart-container">
+                    <canvas id="sceneryRadarChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section id="planning">
+            <h2 class="text-4xl font-bold text-center mb-4" style="color: #6A4A3C;">Planifica tu Aventura</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-10 text-center">
+                Una buena preparación es la clave para disfrutar de la montaña con seguridad. Sigue estos sencillos pasos y asegúrate de llevar el equipo esencial para que tu única preocupación sea disfrutar del paisaje.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold text-center mb-6" style="color: #CC333F;">Pasos para una Salida Segura</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background-color: #00A0B0;">1</div>
+                            <p class="ml-4 font-semibold text-gray-700">Elige una ruta acorde a tu nivel físico y experiencia.</p>
+                        </div>
+                        <div class="h-8 w-px bg-gray-300 ml-5"></div>
+                        <div class="flex items-center">
+                             <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background-color: #EB6841;">2</div>
+                            <p class="ml-4 font-semibold text-gray-700">Consulta la previsión meteorológica actualizada.</p>
+                        </div>
+                         <div class="h-8 w-px bg-gray-300 ml-5"></div>
+                        <div class="flex items-center">
+                             <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background-color: #EDC951;">3</div>
+                            <p class="ml-4 font-semibold text-gray-700">Prepara tu mochila con el equipo esencial.</p>
+                        </div>
+                         <div class="h-8 w-px bg-gray-300 ml-5"></div>
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg" style="background-color: #CC333F;">4</div>
+                            <p class="ml-4 font-semibold text-gray-700">Informa a alguien de tu ruta y horario previsto.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-2xl font-bold text-center mb-6" style="color: #CC333F;">Equipo Esencial</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-lg"><span class="text-3xl mr-4">🥾</span> Botas de montaña adecuadas</li>
+                        <li class="flex items-center text-lg"><span class="text-3xl mr-4">💧</span> Agua suficiente (mín. 1.5L)</li>
+                        <li class="flex items-center text-lg"><span class="text-3xl mr-4">🥪</span> Comida y snacks energéticos</li>
+                        <li class="flex items-center text-lg"><span class="text-3xl mr-4">🗺️</span> Mapa, brújula o GPS con batería</li>
+                        <li class="flex items-center text-lg"><span class="text-3xl mr-4">📱</span> Teléfono móvil cargado</li>
+                        <li class="flex items-center text-lg"><span class="text-3xl mr-4">🧥</span> Ropa de abrigo e impermeable</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-10 mt-16" style="background-color: #6A4A3C;">
+        <p class="text-white">Tu aventura en Cantabria te espera. Explora, respeta la naturaleza y crea recuerdos inolvidables.</p>
+    </footer>
+
+    <script>
+        const wrapLabel = (str, maxWidth) => {
+            if (str.length <= maxWidth) {
+                return str;
+            }
+            const words = str.split(' ');
+            let currentLine = '';
+            const lines = [];
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine.length > 0) {
+                lines.push(currentLine);
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const palette = {
+            blue: '#00A0B0',
+            brown: '#6A4A3C',
+            red: '#CC333F',
+            orange: '#EB6841',
+            yellow: '#EDC951'
+        };
+
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                     labels: {
+                        color: '#4A5568',
+                         font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const difficultyCtx = document.getElementById('difficultyChart').getContext('2d');
+        new Chart(difficultyCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Fácil', 'Moderado', 'Difícil'],
+                datasets: [{
+                    label: 'Distribución de Rutas',
+                    data: [45, 40, 15],
+                    backgroundColor: [palette.blue, palette.yellow, palette.red],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: { ...commonChartOptions }
+        });
+
+        const routeNames = [
+            'Bosque de Secuoyas del Monte Cabezón',
+            'Senda Fluvial Nansa',
+            'Acantilados de San Vicente',
+            'Travesía Picos de Europa (Liébana)',
+            'Garganta del Deva'
+        ];
+
+        const routesComparisonCtx = document.getElementById('routesComparisonChart').getContext('2d');
+        new Chart(routesComparisonCtx, {
+            type: 'bar',
+            data: {
+                labels: routeNames.map(name => wrapLabel(name, 16)),
+                datasets: [
+                    {
+                        label: 'Distancia (km)',
+                        data: [2.5, 7, 5, 18, 12],
+                        backgroundColor: palette.blue,
+                        borderColor: palette.blue,
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Desnivel (m)',
+                        data: [50, 200, 100, 1100, 450],
+                        backgroundColor: palette.orange,
+                        borderColor: palette.orange,
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                         ticks: { color: '#4A5568' }
+                    },
+                    x: {
+                         ticks: { color: '#4A5568' }
+                    }
+                }
+            }
+        });
+
+        const sceneryRadarCtx = document.getElementById('sceneryRadarChart').getContext('2d');
+        new Chart(sceneryRadarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Vistas Costeras', 'Inmersión Forestal', 'Cima de Montaña', 'Paisaje Fluvial', 'Interés Histórico'],
+                datasets: [
+                    {
+                        label: 'Bosque de Secuoyas',
+                        data: [0, 10, 1, 3, 2],
+                        fill: true,
+                        backgroundColor: 'rgba(0, 160, 176, 0.2)',
+                        borderColor: palette.blue,
+                        pointBackgroundColor: palette.blue
+                    },
+                    {
+                        label: 'Acantilados S. Vicente',
+                        data: [10, 1, 0, 1, 4],
+                        fill: true,
+                        backgroundColor: 'rgba(235, 104, 65, 0.2)',
+                        borderColor: palette.orange,
+                        pointBackgroundColor: palette.orange
+                    },
+                    {
+                        label: 'Picos de Europa',
+                        data: [2, 4, 10, 3, 5],
+                        fill: true,
+                        backgroundColor: 'rgba(204, 51, 63, 0.2)',
+                        borderColor: palette.red,
+                        pointBackgroundColor: palette.red
+                    }
+                ]
+            },
+            options: {
+                ...commonChartOptions,
+                 scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                        pointLabels: {
+                            font: {
+                                size: 12
+                            },
+                             color: '#4A5568'
+                        },
+                        ticks: {
+                             color: '#4A5568',
+                            backdropColor: 'rgba(255, 255, 255, 0.75)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
